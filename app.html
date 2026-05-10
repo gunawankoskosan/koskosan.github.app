@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kos Gunawan – Aplikasi</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body class="app-page">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-logo">🏠</span>
+      <span class="topbar-title">KosGunawan</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-user" id="userEmail"></span>
+      <button class="btn-logout" id="btnLogout">Keluar</button>
+    </div>
+  </header>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="dashboard">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">Dashboard</span>
+    </button>
+    <button class="nav-item" data-tab="kamar">
+      <span class="nav-icon">🛏️</span>
+      <span class="nav-label">Kamar</span>
+    </button>
+    <button class="nav-item" data-tab="keuangan">
+      <span class="nav-icon">💰</span>
+      <span class="nav-label">Keuangan</span>
+    </button>
+    <button class="nav-item" data-tab="laporan">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">Laporan</span>
+    </button>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ===== TAB: DASHBOARD ===== -->
+    <section id="tab-dashboard" class="tab-section active">
+      <div class="section-header">
+        <h2 class="section-title">Dashboard</h2>
+        <p class="section-date" id="dashDate"></p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card stat-blue">
+          <div class="stat-icon">🛏️</div>
+          <div class="stat-info">
+            <span class="stat-num" id="statTerisi">0</span>
+            <span class="stat-label">Kamar Terisi</span>
+          </div>
+        </div>
+        <div class="stat-card stat-green">
+          <div class="stat-icon">🏠</div>
+          <div class="stat-info">
+            <span class="stat-num" id="statKosong">0</span>
+            <span class="stat-label">Kamar Kosong</span>
+          </div>
+        </div>
+        <div class="stat-card stat-gold">
+          <div class="stat-icon">💵</div>
+          <div class="stat-info">
+            <span class="stat-num" id="statPemasukan">Rp 0</span>
+            <span class="stat-label">Pemasukan Bulan Ini</span>
+          </div>
+        </div>
+        <div class="stat-card stat-red">
+          <div class="stat-icon">📉</div>
+          <div class="stat-info">
+            <span class="stat-num" id="statPengeluaran">Rp 0</span>
+            <span class="stat-label">Pengeluaran Bulan Ini</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-title">Status Kamar Cepat</div>
+        <div class="room-grid" id="dashRoomGrid"></div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-title">Transaksi Terbaru</div>
+        <div id="recentTransactions" class="trx-list"></div>
+      </div>
+    </section>
+
+    <!-- ===== TAB: KAMAR ===== -->
+    <section id="tab-kamar" class="tab-section">
+      <div class="section-header">
+        <h2 class="section-title">Manajemen Kamar</h2>
+        <button class="btn-primary" id="btnTambahListrik">⚡ Input Listrik</button>
+      </div>
+
+      <div class="room-cards" id="roomCards">
+        <!-- Diisi oleh JS -->
+      </div>
+    </section>
+
+    <!-- ===== TAB: KEUANGAN ===== -->
+    <section id="tab-keuangan" class="tab-section">
+      <div class="section-header">
+        <h2 class="section-title">Keuangan</h2>
+      </div>
+
+      <div class="keuangan-tabs">
+        <button class="ktab active" data-ktab="pemasukan">💰 Pemasukan</button>
+        <button class="ktab" data-ktab="pengeluaran">💸 Pengeluaran</button>
+      </div>
+
+      <!-- Pemasukan -->
+      <div id="ktab-pemasukan" class="ktab-content active">
+        <div class="card mt-8">
+          <div class="card-title">Tambah Pemasukan</div>
+          <div class="form-group">
+            <label>Tanggal</label>
+            <input type="date" id="tglPemasukan" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Kamar</label>
+            <select id="kamarPemasukan" class="form-input">
+              <option value="">-- Pilih Kamar --</option>
+              <option value="Umum">Umum / Non-Kamar</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Keterangan</label>
+            <input type="text" id="ketPemasukan" class="form-input" placeholder="misal: Sewa bulan Juni" />
+          </div>
+          <div class="form-group">
+            <label>Jumlah (Rp)</label>
+            <input type="number" id="jmlPemasukan" class="form-input" placeholder="0" />
+          </div>
+          <button class="btn-primary full-width" id="btnSimpanPemasukan">Simpan Pemasukan</button>
+        </div>
+
+        <div class="card mt-16">
+          <div class="card-title">Riwayat Pemasukan</div>
+          <div class="filter-row">
+            <select id="filterBulanPemasukan" class="form-input sm">
+              <option value="">Semua Bulan</option>
+            </select>
+          </div>
+          <div id="listPemasukan" class="trx-list mt-8"></div>
+        </div>
+      </div>
+
+      <!-- Pengeluaran -->
+      <div id="ktab-pengeluaran" class="ktab-content">
+        <div class="card mt-8">
+          <div class="card-title">Tambah Pengeluaran</div>
+          <div class="form-group">
+            <label>Tanggal</label>
+            <input type="date" id="tglPengeluaran" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Kategori</label>
+            <select id="katPengeluaran" class="form-input">
+              <option value="Perawatan">Perawatan</option>
+              <option value="Listrik Induk">Listrik Induk</option>
+              <option value="Air">Air / PDAM</option>
+              <option value="Internet">Internet / WiFi</option>
+              <option value="Kebersihan">Kebersihan</option>
+              <option value="Lain-lain">Lain-lain</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Keterangan</label>
+            <input type="text" id="ketPengeluaran" class="form-input" placeholder="misal: Ganti kran kamar mandi" />
+          </div>
+          <div class="form-group">
+            <label>Jumlah (Rp)</label>
+            <input type="number" id="jmlPengeluaran" class="form-input" placeholder="0" />
+          </div>
+          <button class="btn-primary full-width" id="btnSimpanPengeluaran">Simpan Pengeluaran</button>
+        </div>
+
+        <div class="card mt-16">
+          <div class="card-title">Riwayat Pengeluaran</div>
+          <div class="filter-row">
+            <select id="filterBulanPengeluaran" class="form-input sm">
+              <option value="">Semua Bulan</option>
+            </select>
+          </div>
+          <div id="listPengeluaran" class="trx-list mt-8"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TAB: LAPORAN ===== -->
+    <section id="tab-laporan" class="tab-section">
+      <div class="section-header">
+        <h2 class="section-title">Laporan</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Filter Laporan</div>
+        <div class="form-group">
+          <label>Pilih Bulan & Tahun</label>
+          <input type="month" id="filterLaporan" class="form-input" />
+        </div>
+        <button class="btn-primary full-width" id="btnGenerateLaporan">Tampilkan Laporan</button>
+      </div>
+
+      <div id="laporanResult" class="mt-16"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== MODAL: DETAIL KAMAR ===== -->
+  <div id="modalKamar" class="modal hidden">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalKamarTitle">Kamar 1</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="status-toggle-wrap">
+          <span class="status-label">Status Penghuni:</span>
+          <div class="toggle-group">
+            <button class="toggle-btn active" id="btnTerisi" data-val="terisi">🧑 Terisi</button>
+            <button class="toggle-btn" id="btnKosong" data-val="kosong">🏠 Kosong</button>
+          </div>
+        </div>
+
+        <div id="penghuniForm">
+          <div class="form-group mt-8">
+            <label>Nama Penghuni</label>
+            <input type="text" id="namaPenghuni" class="form-input" placeholder="Nama lengkap" />
+          </div>
+          <div class="form-group">
+            <label>No. HP Penghuni</label>
+            <input type="text" id="hpPenghuni" class="form-input" placeholder="08xxxxxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label>Tanggal Masuk</label>
+            <input type="date" id="tglMasuk" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Harga Sewa per Bulan (Rp)</label>
+            <input type="number" id="hargaSewa" class="form-input" placeholder="0" />
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-group">
+          <label>⚡ Meter Listrik Terakhir</label>
+          <input type="number" id="meterListrikLama" class="form-input" placeholder="0" readonly />
+        </div>
+        <div class="form-group">
+          <label>⚡ Meter Listrik Sekarang</label>
+          <input type="number" id="meterListrikBaru" class="form-input" placeholder="0" />
+        </div>
+        <div class="listrik-calc" id="listrikCalc">
+          Pemakaian: <strong id="pakai">0</strong> kWh × Rp 2.000 = <strong id="tagihan">Rp 0</strong>
+        </div>
+
+        <div class="form-group">
+          <label>Tanggal Input</label>
+          <input type="date" id="tglInputKamar" class="form-input" />
+        </div>
+
+        <div class="form-group">
+          <label>Catatan</label>
+          <textarea id="catatanKamar" class="form-input" rows="2" placeholder="Opsional..."></textarea>
+        </div>
+
+        <button class="btn-primary full-width mt-8" id="btnSimpanKamar">💾 Simpan Data Kamar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: INPUT LISTRIK MASSAL ===== -->
+  <div id="modalListrik" class="modal hidden">
+    <div class="modal-overlay" id="modalListrikOverlay"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">⚡ Input Listrik Semua Kamar</h3>
+        <button class="modal-close" id="modalListrikClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Tanggal Input</label>
+          <input type="date" id="tglListrikMassal" class="form-input" />
+        </div>
+        <div id="listrikMassalList"></div>
+        <button class="btn-primary full-width mt-16" id="btnSimpanListrikMassal">💾 Simpan Semua Listrik</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- LOADING -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loading-spinner"></div>
+    <p>Menyimpan data...</p>
+  </div>
+
+  <script src="https://apis.google.com/js/api.js"></script>
+  <script src="sheets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

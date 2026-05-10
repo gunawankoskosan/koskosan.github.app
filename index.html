@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kos Gunawan – Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body class="login-page">
+
+  <div class="login-bg">
+    <div class="login-blob blob1"></div>
+    <div class="login-blob blob2"></div>
+    <div class="login-blob blob3"></div>
+  </div>
+
+  <div class="login-container">
+    <div class="login-card">
+
+      <div class="login-header">
+        <div class="login-icon">🏠</div>
+        <h1 class="login-title">Kos<span>Gunawan</span></h1>
+        <p class="login-subtitle">Sistem Manajemen Penginapan</p>
+      </div>
+
+      <div class="login-body">
+
+        <div class="form-group">
+          <label class="login-label">Email</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉️</span>
+            <input
+              type="email"
+              id="inputEmail"
+              class="form-input login-input"
+              placeholder="Masukkan email"
+              autocomplete="email"
+              inputmode="email"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="login-label">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔑</span>
+            <input
+              type="password"
+              id="inputPassword"
+              class="form-input login-input"
+              placeholder="Masukkan password"
+              autocomplete="current-password"
+            />
+            <button class="toggle-pw" id="togglePw" type="button" tabindex="-1">👁️</button>
+          </div>
+        </div>
+
+        <div id="loginError" class="login-error hidden">
+          ⚠️ Email atau password salah.
+        </div>
+
+        <button class="btn-masuk" id="btnLogin">
+          Masuk
+        </button>
+
+      </div>
+    </div>
+
+    <p class="login-footer">© 2025 Kos Gunawan · Laporan Penginapan Pribadi</p>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

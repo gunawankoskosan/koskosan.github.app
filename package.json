@@ -1,0 +1,17 @@
+{
+  "name": "appkos",
+  "version": "1.0.0",
+  "description": "Aplikasi manajemen kos-kosan berbasis HTML murni dengan penyimpanan di Google Sheets.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "^8.3.3",
+    "@capacitor/cli": "^8.3.3",
+    "@capacitor/core": "^8.3.3"
+  }
+}
